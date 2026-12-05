@@ -1,19 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layoutDirection="rtl"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:orientation="vertical" android:background="#101418">
-    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-        <Button android:id="@+id/desktop" android:text="سطح المكتب" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Button android:id="@+id/store" android:text="المتجر" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Button android:id="@+id/importFile" android:text="استيراد" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Button android:id="@+id/files" android:text="ملفاتي" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-        <Button android:id="@+id/terminal" android:text="طرفية" android:layout_width="wrap_content" android:layout_height="wrap_content" />
-            <Button android:id="@+id/settings" android:text="الإعدادات" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    android:orientation="vertical" android:background="@color/bg" android:paddingStart="12dp" android:paddingEnd="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:padding="18dp" android:orientation="vertical" android:background="@drawable/hero">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+            <ImageView android:layout_width="52dp" android:layout_height="52dp" android:src="@mipmap/ic_launcher"
+                android:contentDescription="@string/app_name" />
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:orientation="vertical" android:paddingStart="12dp" android:paddingEnd="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/app_name"
+                    android:textSize="26sp" android:textStyle="bold" android:textColor="#FFFFFF" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tagline"
+                    android:textColor="#9FB2D8" />
+            </LinearLayout>
         </LinearLayout>
-    </HorizontalScrollView>
+        <Button android:id="@+id/desktop" android:text="تشغيل سطح المكتب" android:layout_width="match_parent"
+            android:layout_height="52dp" android:layout_marginTop="16dp" android:background="@drawable/primary"
+            android:textColor="#06231E" android:textStyle="bold" android:textSize="16sp" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+        <Button android:id="@+id/store" android:text="المتجر" android:drawableTop="@drawable/ic_store" style="@style/Tile" />
+        <Button android:id="@+id/importFile" android:text="استيراد" android:drawableTop="@drawable/ic_import" style="@style/Tile" />
+        <Button android:id="@+id/files" android:text="ملفاتي" android:drawableTop="@drawable/ic_files" style="@style/Tile" />
+        <Button android:id="@+id/terminal" android:text="طرفية" android:drawableTop="@drawable/ic_terminal" style="@style/Tile" />
+        <Button android:id="@+id/settings" android:text="الإعدادات" android:drawableTop="@drawable/ic_settings" style="@style/Tile" />
+    </LinearLayout>
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="تطبيقاتي"
+        android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" android:layout_marginTop="14dp" />
     <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:padding="8dp" android:textColor="#AAAAAA" />
-    <GridView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:numColumns="auto_fit" android:columnWidth="96dp" android:stretchMode="columnWidth" />
+        android:textColor="#7F92B8" android:textSize="12sp" android:paddingTop="2dp" android:paddingBottom="8dp" />
+    <GridView android:id="@+id/grid" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:numColumns="auto_fit" android:columnWidth="96dp" android:stretchMode="columnWidth"
+        android:horizontalSpacing="10dp" android:verticalSpacing="10dp" />
 </LinearLayout>
