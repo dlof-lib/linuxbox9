@@ -10,12 +10,12 @@ public class KeepAlive extends Service {
 
     @Override public int onStartCommand(Intent i, int flags, int id) {
         getSystemService(NotificationManager.class).createNotificationChannel(
-                new NotificationChannel("desk", "LinuxBox", NotificationManager.IMPORTANCE_LOW));
+                new NotificationChannel("desk", "نواة", NotificationManager.IMPORTANCE_LOW));
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class),
                 PendingIntent.FLAG_IMMUTABLE);
         startForeground(1, new Notification.Builder(this, "desk")
-                .setSmallIcon(android.R.drawable.sym_def_app_icon)
-                .setContentTitle("LinuxBox يعمل").setContentIntent(open).build());
+                .setSmallIcon(R.drawable.ic_notify)
+                .setContentTitle("نواة تعمل").setContentIntent(open).build());
         return START_NOT_STICKY;
     }
 }
