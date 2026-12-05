@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">LinuxBox</string>
+    <string name="app_name">نواة</string>
     <string name="hint">اكتب أمراً…</string>
     <string name="send">تنفيذ</string>
+    <string name="tagline">لينكس في جيبك</string>
 </resources>
