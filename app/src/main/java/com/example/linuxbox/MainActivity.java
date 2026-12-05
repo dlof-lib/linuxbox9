@@ -57,10 +57,14 @@ public class MainActivity extends Activity {
         List<LinuxApp> apps = new ArrayList<>();
         List<android.graphics.Bitmap> icons = new ArrayList<>();
         background(() -> {
+            LinuxApp rin = new LinuxApp();
+            rin.name = "Rin";
+            apps.add(rin);
+            icons.add(null);
             apps.addAll(LinuxApp.scan(fs.dir));
-            for (LinuxApp a : apps) icons.add(a.loadIcon(fs.dir));
+            for (LinuxApp a : apps.subList(1, apps.size())) icons.add(a.loadIcon(fs.dir));
         }, () -> {
-            status.setText(apps.isEmpty() ? "لا توجد تطبيقات بعد. افتح المتجر." : "التطبيقات: " + apps.size());
+            status.setText("التطبيقات: " + apps.size());
             grid.setAdapter(new BaseAdapter() {
                 public int getCount() { return apps.size(); }
                 public Object getItem(int i) { return apps.get(i); }
@@ -69,13 +73,17 @@ public class MainActivity extends Activity {
                     if (v == null) v = getLayoutInflater().inflate(R.layout.item_app, p, false);
                     ImageView img = v.findViewById(R.id.icon);
                     if (icons.get(i) != null) img.setImageBitmap(icons.get(i));
-                    else img.setImageResource(android.R.drawable.sym_def_app_icon);
+                    else img.setImageResource(R.drawable.ic_notify);
                     ((TextView) v.findViewById(R.id.name)).setText(apps.get(i).name);
                     return v;
                 }
             });
             grid.setOnItemClickListener((p, v, i, id) -> {
                 LinuxApp a = apps.get(i);
+                if (a.exec == null) {
+                    startActivity(new Intent(this, RinActivity.class));
+                    return;
+                }
                 openDesktop(a.terminal ? "xterm -hold -e sh -c " + Desktop.quote(a.exec) : a.exec);
             });
         });
@@ -172,8 +180,13 @@ public class MainActivity extends Activity {
     }
 
     private void files() {
-        String[] list = new File(fs.dir, "root/imports").list();
-        if (list == null || list.length == 0) {
+        java.nio.file.Path base = new File(fs.dir, "root/imports").toPath();
+        List<String> found = new ArrayList<>();
+        try (java.util.stream.Stream<java.nio.file.Path> s = Files.walk(base, 8)) {
+            s.filter(Files::isRegularFile).limit(500).forEach(p -> found.add(base.relativize(p).toString()));
+        } catch (IOException ignored) { }
+        String[] list = found.toArray(new String[0]);
+        if (list.length == 0) {
             Toast.makeText(this, "لا توجد ملفات مستوردة", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -188,6 +201,12 @@ public class MainActivity extends Activity {
     }
 
     private void runFile(String name) {
+        String lower = name.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".rin") || lower.endsWith(".indsin") || lower.endsWith(".pia")) {
+            startActivity(new Intent(this, RinActivity.class)
+                    .putExtra("file", new File(fs.dir, "root/imports/" + name).getPath()));
+            return;
+        }
         String f = Desktop.quote("/root/imports/" + name);
         String n = name.toLowerCase(Locale.ROOT);
         String s;
