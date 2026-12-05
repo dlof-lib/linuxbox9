@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#000000"
+    android:layoutDirection="ltr">
+
+    <ScrollView android:id="@+id/scroll"
+        android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+        <TextView android:id="@+id/output"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="8dp" android:textColor="#33FF66" android:textSize="12sp"
+            android:typeface="monospace" android:textIsSelectable="true"
+            android:textDirection="ltr" />
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <Button android:id="@+id/ctrlC" android:text="Ctrl-C"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/ctrlD" android:text="Ctrl-D"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/tab" android:text="Tab"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+        <Button android:id="@+id/up" android:text="↑"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <EditText android:id="@+id/input"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:hint="@string/hint" android:textColor="#FFFFFF" android:textColorHint="#888888"
+            android:typeface="monospace" android:imeOptions="actionSend|flagNoExtractUi"
+            android:inputType="textVisiblePassword|textNoSuggestions" />
+        <Button android:id="@+id/send" android:text="@string/send"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+</LinearLayout>
