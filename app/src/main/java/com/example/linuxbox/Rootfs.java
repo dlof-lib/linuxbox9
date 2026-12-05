@@ -31,7 +31,27 @@ public class Rootfs {
     }
 
     public void prepare(Consumer<String> log) throws Exception {
-        synchronized (Rootfs.class) { prepareLocked(log); }
+        synchronized (Rootfs.class) {
+            prepareLocked(log);
+            installRin();
+        }
+    }
+
+    public File rinBinary() { return new File(dir, "usr/local/bin/rin"); }
+
+    /** ينسخ مفسّر Rin الأصلي (إن بُني لهذه المعمارية) مرة لكل إصدار من التطبيق */
+    private void installRin() throws Exception {
+        long version = ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).lastUpdateTime;
+        File mark = new File(dir, ".rin-" + version);
+        if (mark.exists() && rinBinary().exists()) return;
+        try (InputStream in = ctx.getAssets().open("rin/" + arch() + "/rin")) {
+            rinBinary().getParentFile().mkdirs();
+            java.nio.file.Files.copy(in, rinBinary().toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (FileNotFoundException notBundled) {
+            return;
+        }
+        if (!rinBinary().setExecutable(true, false)) throw new IOException("chmod rin failed");
+        mark.createNewFile();
     }
 
     private void prepareLocked(Consumer<String> log) throws Exception {
